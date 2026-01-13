@@ -1,0 +1,732 @@
+/* Reset global - elimina márgenes y padding por defecto */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+/* Estilos base del cuerpo */
+body {
+    font-family: Arial, sans-serif; /* Fuente principal */
+    background: linear-gradient(135deg, #FFF5E1 0%, #FFE4B5 100%); /* Fondo gradiente naranja suave */
+    padding: 20px; /* Espacio alrededor */
+    color: #222; /* Color de texto oscuro */
+    min-height: 100vh; /* Altura mínima de pantalla completa */
+}
+
+/* Contenedor principal - limita el ancho máximo */
+.container {
+    max-width: 900px; /* Ancho máximo de 900px */
+    margin: 0 auto; /* Centra el contenedor */
+    width: 100%; /* Ocupa todo el ancho disponible */
+}
+
+/* Encabezado - estilos del header */
+header {
+    text-align: center; /* Centra el contenido */
+    margin-bottom: 30px; /* Espacio abajo */
+    padding: 25px; /* Espacio interno */
+    background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%); /* Gradiente naranja vibrante */
+    border-radius: 15px; /* Esquinas redondeadas */
+    color: white; /* Texto blanco */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25); /* Sombra naranja */
+}
+
+/* Título principal */
+h1 {
+    font-size: clamp(1.5em, 5vw, 2.2em); /* Tamaño responsivo entre 1.5em y 2.2em */
+    margin-bottom: 10px; /* Espacio abajo del título */
+    color: white; /* Texto blanco */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Sombra de texto */
+}
+
+/* Párrafo del header */
+header p {
+    font-size: clamp(0.9em, 3vw, 1.1em); /* Tamaño responsivo */
+    color: #FFF5E1; /* Blanco cálido */
+}
+
+/* Grid de productos - organiza tarjetas en columnas */
+.menu-grid {
+    display: grid; /* Usa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas automáticas de mín 250px */
+    gap: 20px; /* Espacio entre tarjetas */
+    margin-bottom: 40px; /* Espacio abajo de la sección */
+}
+
+/* Tarjeta de jugo */
+.jugo-card {
+    background: white; /* Fondo blanco */
+    border-radius: 10px; /* Esquinas redondeadas */
+    padding: 15px; /* Espacio interno */
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.15); /* Sombra naranja suave */
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Organiza contenido verticalmente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación suave */
+    border: 2px solid #FFE4B5; /* Borde naranja claro */
+}
+
+/* Efecto al pasar el ratón sobre tarjeta */
+.jugo-card:hover {
+    transform: translateY(-5px); /* Sube 5px */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25); /* Sombra naranja más pronunciada */
+    border-color: #FF8C42; /* Borde naranja más oscuro */
+}
+
+/* Imagen del jugo */
+.jugo-imagen {
+    width: 100%; /* Ocupa todo el ancho */
+    height: 180px; /* Alto fijo */
+    border-radius: 8px; /* Esquinas redondeadas */
+    background-size: cover; /* Cubre todo el espacio */
+    background-position: center; /* Centra la imagen */
+    margin-bottom: 12px; /* Espacio abajo */
+    border: 3px solid #FF8C42; /* Borde naranja */
+    object-fit: cover; /* Para img tags */
+}
+
+/* Nombre del producto */
+.jugo-nombre {
+    font-size: clamp(1.1em, 3vw, 1.3em); /* Tamaño responsivo */
+    font-weight: bold; /* Texto en negrita */
+    color: #FF6B35; /* Color naranja oscuro */
+    margin-bottom: 8px; /* Espacio abajo */
+}
+
+/* Descripción del producto */
+.jugo-descripcion {
+    font-size: clamp(0.85em, 2.5vw, 0.95em); /* Tamaño responsivo */
+    color: #666; /* Gris medio */
+    margin-bottom: 15px; /* Espacio abajo */
+}
+
+/* Contenedor de info del jugo */
+.jugo-info {
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Organiza verticalmente */
+    gap: 10px; /* Espacio entre elementos */
+}
+
+/* Botón de compra */
+.btn-comprar {
+    padding: 10px 15px; /* Espacio interno */
+    background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%); /* Gradiente naranja */
+    color: white; /* Texto blanco */
+    border: none; /* Sin borde */
+    border-radius: 6px; /* Esquinas redondeadas */
+    font-size: 1em; /* Tamaño de fuente normal */
+    cursor: pointer; /* Cursor de mano al pasar */
+    transition: background 0.3s ease, transform 0.2s ease; /* Animación suave */
+    font-weight: bold; /* Texto en negrita */
+}
+
+/* Efecto al pasar ratón sobre botón */
+.btn-comprar:hover {
+    background: linear-gradient(135deg, #FF6B35 0%, #E55100 100%); /* Gradiente más oscuro */
+    transform: scale(1.05); /* Se agranda */
+}
+
+/* Fondo del modal - pantalla oscura de fondo */
+.modal-backdrop {
+    position: fixed; /* Fijo en pantalla */
+    inset: 0; /* Ocupa toda la pantalla */
+    background: rgba(0, 0, 0, 0.5); /* Fondo negro semi-transparente */
+    display: flex; /* Centra contenido */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    z-index: 9999; /* Siempre encima */
+    padding: 20px; /* Espacio alrededor */
+}
+
+/* Ventana modal - la caja de diálogo */
+.modal {
+    background: white; /* Fondo blanco */
+    border-radius: 10px; /* Esquinas redondeadas */
+    max-width: 500px; /* Ancho máximo */
+    width: 100%; /* Ocupa ancho disponible */
+    box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3); /* Sombra naranja */
+    border-top: 4px solid #FF8C42; /* Borde superior naranja */
+}
+
+/* Encabezado del modal */
+.modal-header {
+    padding: 15px; /* Espacio interno */
+    border-bottom: 2px solid #FFE4B5; /* Línea divisora naranja clara */
+    font-weight: bold; /* Texto en negrita */
+    font-size: clamp(1em, 3vw, 1.2em); /* Tamaño responsivo */
+    color: #FF6B35; /* Color naranja oscuro */
+}
+
+/* Cuerpo del modal - contenido principal */
+.modal-body {
+    padding: 15px; /* Espacio interno */
+    min-height: 120px; /* Alto mínimo */
+    color: #333; /* Texto oscuro */
+}
+
+/* Pie del modal - botones */
+.modal-footer {
+    display: flex; /* Usa flexbox */
+    gap: 10px; /* Espacio entre botones */
+    justify-content: flex-end; /* Botones a la derecha */
+    padding: 15px; /* Espacio interno */
+    border-top: 1px solid #FFE4B5; /* Línea divisora naranja clara */
+    flex-wrap: wrap; /* Botones se envuelven en móvil */
+}
+
+/* Estilos generales para botones */
+.btn {
+    padding: 10px 15px; /* Espacio interno */
+    border-radius: 6px; /* Esquinas redondeadas */
+    border: none; /* Sin borde */
+    cursor: pointer; /* Cursor de mano */
+    transition: background 0.3s ease, transform 0.2s ease; /* Animación suave */
+    font-size: clamp(0.9em, 2.5vw, 1em); /* Tamaño responsivo */
+    font-weight: bold; /* Texto en negrita */
+}
+
+/* Botón cerrar - estilo naranja claro */
+.btn.close {
+    background: #FFE4B5; /* Fondo naranja claro */
+    color: #FF6B35; /* Texto naranja oscuro */
+    border: 2px solid #FF8C42; /* Borde naranja */
+}
+
+/* Botón aceptar - estilo naranja oscuro */
+.btn.ok {
+    background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%); /* Gradiente naranja */
+    color: white; /* Texto blanco */
+}
+
+/* Efecto al pasar ratón en botón cerrar */
+.btn.close:hover {
+    background: #FF8C42; /* Fondo naranja */
+    color: white; /* Texto blanco */
+    transform: scale(1.05); /* Se agranda */
+}
+
+/* Efecto al pasar ratón en botón aceptar */
+.btn.ok:hover {
+    background: linear-gradient(135deg, #FF6B35 0%, #E55100 100%); /* Gradiente más oscuro */
+    transform: scale(1.05); /* Se agranda */
+}
+
+/* Imagen en el header usando pseudo-elemento */
+header::after {
+    content: ''; /* Crea un elemento vacío */
+    display: block; /* Lo hace visible */
+    width: min(200px, 80vw); /* Ancho responsivo */
+    height: min(150px, 60vw); /* Alto responsivo */
+    background-image: url('../IMG/logo.jpeg'); /* Imagen de fondo */
+    background-size: cover; /* Cubre el espacio */
+    background-position: center; /* Centra la imagen */
+    border-radius: 10px; /* Esquinas redondeadas */
+    margin: 20px auto 0; /* Centra debajo del texto */
+    border: 3px solid white; /* Borde blanco */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra */
+}
+
+/* Estilos para las imágenes de secciones */
+.imagen-recomendaciones,
+.imagen-seccion {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.imagen-recomendaciones img,
+.imagen-seccion img {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid #FF8C42;
+    box-shadow: 0 4px 10px rgba(255, 107, 53, 0.15);
+}
+
+/* ============ SECCIONES DE INFORMACIÓN ============ */
+
+/* Sección de información general */
+.seccion-info {
+    margin: 40px 0; /* Espacio arriba y abajo */
+    padding: 30px 20px; /* Espacio interno */
+    background: white; /* Fondo blanco */
+    border-radius: 15px; /* Esquinas redondeadas */
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.15); /* Sombra suave */
+    border-left: 5px solid #FF8C42; /* Borde izquierdo naranja */
+}
+
+/* Título de cada sección */
+.titulo-seccion {
+    font-size: clamp(1.5em, 5vw, 2em); /* Tamaño responsivo */
+    color: #FF6B35; /* Color naranja oscuro */
+    text-align: center; /* Centra el texto */
+    margin-bottom: 30px; /* Espacio abajo */
+    padding-bottom: 15px; /* Espacio interno abajo */
+    border-bottom: 2px solid #FFE4B5; /* Línea divisora naranja clara */
+}
+
+/* Grid de contenido dentro de sección */
+.contenido-seccion {
+    display: grid; /* Usa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas automáticas */
+    gap: 20px; /* Espacio entre tarjetas */
+}
+
+/* Tarjeta de información */
+.tarjeta-info {
+    background: linear-gradient(135deg, #FFF5E1 0%, #FFE4B5 100%); /* Gradiente naranja suave */
+    padding: 20px; /* Espacio interno */
+    border-radius: 10px; /* Esquinas redondeadas */
+    border: 2px solid #FF8C42; /* Borde naranja */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación suave */
+}
+
+/* Efecto al pasar ratón sobre tarjeta */
+.tarjeta-info:hover {
+    transform: translateY(-5px); /* Sube 5px */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25); /* Sombra aumentada */
+}
+
+/* Título dentro de tarjeta */
+.tarjeta-info h3 {
+    color: #FF6B35; /* Color naranja oscuro */
+    font-size: clamp(1.1em, 3vw, 1.3em); /* Tamaño responsivo */
+    margin-bottom: 10px; /* Espacio abajo */
+}
+
+/* Párrafo dentro de tarjeta */
+.tarjeta-info p {
+    color: #666; /* Gris medio */
+    line-height: 1.6; /* Espacio entre líneas */
+    font-size: clamp(0.9em, 2.5vw, 1em); /* Tamaño responsivo */
+}
+
+/* Grid secundario para otros jugos */
+.menu-grid-secundario {
+    display: grid; /* Usa CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas automáticas */
+    gap: 20px; /* Espacio entre tarjetas */
+}
+
+/* Tarjeta de jugo secundaria */
+.jugo-card-secundario {
+    background: white; /* Fondo blanco */
+    border-radius: 10px; /* Esquinas redondeadas */
+    padding: 15px; /* Espacio interno */
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.15); /* Sombra naranja suave */
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Organiza contenido verticalmente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación suave */
+    border: 2px solid #FFE4B5; /* Borde naranja claro */
+}
+
+/* Efecto al pasar ratón sobre tarjeta secundaria */
+.jugo-card-secundario:hover {
+    transform: translateY(-5px); /* Sube 5px */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25); /* Sombra naranja más pronunciada */
+    border-color: #FF8C42; /* Borde naranja más oscuro */
+}
+
+/* ============ SECCIÓN DE 6 CAJAS ============ */
+
+/* Contenedor de la sección de cajas */
+.seccion-cajas {
+    margin: 40px 0; /* Espacio arriba y abajo */
+    padding: 30px 20px; /* Espacio interno */
+    background: white; /* Fondo blanco */
+    border-radius: 15px; /* Esquinas redondeadas */
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.15); /* Sombra suave */
+    border-left: 5px solid #FF8C42; /* Borde izquierdo naranja */
+}
+
+/* Grid para las cajas - 3 columnas */
+.grid-cajas {
+    display: grid; /* Usa CSS Grid */
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+    gap: 20px; /* Espacio entre cajas */
+    margin-bottom: 20px; /* Espacio entre filas */
+}
+
+/* Caja individual de característica */
+.caja-caracteristica {
+    background: linear-gradient(135deg, #FFF5E1 0%, #FFE4B5 100%); /* Gradiente naranja suave */
+    padding: 25px; /* Espacio interno */
+    border-radius: 12px; /* Esquinas redondeadas */
+    border: 2px solid #FF8C42; /* Borde naranja */
+    text-align: center; /* Centra el contenido */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Animación suave */
+    display: flex; /* Usa flexbox */
+    flex-direction: column; /* Organiza verticalmente */
+    align-items: center; /* Centra horizontalmente */
+    gap: 10px; /* Espacio entre elementos */
+}
+
+/* Efecto al pasar ratón sobre caja */
+.caja-caracteristica:hover {
+    transform: translateY(-8px) scale(1.02); /* Sube y se agranda ligeramente */
+    box-shadow: 0 12px 30px rgba(255, 107, 53, 0.3); /* Sombra pronunciada */
+    border-color: #FF6B35; /* Borde más oscuro */
+}
+
+/* Ícono dentro de la caja */
+.icono-caja {
+    font-size: 3em; /* Tamaño grande */
+    display: block; /* Visible */
+}
+
+/* Título dentro de caja */
+.caja-caracteristica h3 {
+    color: #FF6B35; /* Color naranja oscuro */
+    font-size: clamp(1.1em, 3vw, 1.3em); /* Tamaño responsivo */
+    margin: 10px 0; /* Espacio arriba y abajo */
+}
+
+/* Párrafo dentro de caja */
+.caja-caracteristica p {
+    color: #666; /* Gris oscuro */
+    font-size: clamp(0.9em, 2.5vw, 0.95em); /* Tamaño responsivo */
+    line-height: 1.5; /* Espacio entre líneas */
+}
+
+/* ============ MEDIA QUERIES - Estilos responsivos ============ */
+
+/* Tablets en vertical y móviles grandes - hasta 768px */
+@media (max-width: 768px) {
+    body {
+        padding: 15px; /* Reduce padding */
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Columnas más pequeñas */
+        gap: 15px; /* Reduce espacio */
+    }
+    
+    .jugo-imagen {
+        height: 150px; /* Reduce altura de imagen */
+    }
+    
+    header {
+        padding: 15px; /* Reduce padding */
+        margin-bottom: 20px; /* Reduce margen */
+    }
+    
+    .grid-cajas {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablet */
+        gap: 15px; /* Reduce espacio */
+    }
+    
+    .seccion-info {
+        margin: 30px 0; /* Reduce margen */
+        padding: 20px 15px; /* Reduce padding */
+    }
+    
+    .titulo-seccion {
+        font-size: 1.5em; /* Tamaño reducido */
+        margin-bottom: 20px; /* Reduce espacio abajo */
+    }
+    
+    .contenido-seccion {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Columnas más pequeñas */
+        gap: 15px; /* Reduce espacio */
+    }
+}
+
+/* Móviles pequeños - hasta 480px */
+@media (max-width: 480px) {
+    body {
+        padding: 10px; /* Padding mínimo */
+    }
+    
+    .menu-grid {
+        grid-template-columns: 1fr; /* Una sola columna */
+        gap: 15px; /* Espacio entre tarjetas */
+    }
+    
+    .jugo-card {
+        padding: 12px; /* Padding reducido */
+    }
+    
+    .jugo-imagen {
+        height: 200px; /* Altura mayor en móvil */
+    }
+    
+    .modal {
+        margin: 10px; /* Margen alrededor */
+    }
+    
+    .modal-footer {
+        flex-direction: column; /* Botones en columna */
+    }
+    
+    .btn {
+        width: 100%; /* Botones a ancho completo */
+    }
+    
+    header::after {
+        width: 150px; /* Imagen más pequeña */
+        height: 112px;
+    }
+    
+    .grid-cajas {
+        grid-template-columns: 1fr; /* 1 sola columna en móvil */
+        gap: 12px; /* Reduce espacio */
+        margin-bottom: 15px; /* Reduce margen entre filas */
+    }
+    
+    .caja-caracteristica {
+        padding: 15px; /* Reduce padding */
+        border-radius: 10px; /* Esquinas algo más redondeadas */
+    }
+    
+    .icono-caja {
+        font-size: 2em; /* Ícono aún más pequeño */
+    }
+    
+    .caja-caracteristica h3 {
+        font-size: 1.1em; /* Título más pequeño */
+    }
+    
+    .caja-caracteristica p {
+        font-size: 0.9em; /* Párrafo más pequeño */
+    }
+    
+    .seccion-cajas {
+        margin: 20px 0; /* Reduce margen */
+        padding: 15px 10px; /* Reduce padding */
+        border-left: 3px solid #FF8C42; /* Borde más delgado */
+    }
+    
+    .seccion-info {
+        margin: 20px 0; /* Reduce margen */
+        padding: 15px 10px; /* Reduce padding */
+        border-left: 3px solid #FF8C42; /* Borde más delgado */
+    }
+    
+    .titulo-seccion {
+        font-size: 1.3em; /* Tamaño más pequeño */
+        margin-bottom: 15px; /* Reduce espacio */
+    }
+    
+    .contenido-seccion {
+        grid-template-columns: 1fr; /* Una sola columna */
+        gap: 12px; /* Reduce espacio */
+    }
+    
+    .tarjeta-info {
+        padding: 15px; /* Reduce padding */
+    }
+    
+    .tarjeta-info h3 {
+        font-size: 1.1em; /* Tamaño reducido */
+    }
+}
+
+/* Pantallas muy grandes - desde 1200px */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1100px; /* Aumenta ancho máximo */
+    }
+    
+    .menu-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas fijas */
+    }
+    
+    .grid-cajas {
+        gap: 25px; /* Aumenta espacio */
+    }
+    
+    .caja-caracteristica {
+        padding: 30px; /* Aumenta padding */
+    }
+}
+
+/* Orientación horizontal en móviles */
+@media (max-width: 768px) and (orientation: landscape) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en horizontal */
+    }
+    
+    .jugo-imagen {
+        height: 140px; /* Reduce altura */
+    }
+    
+    .grid-cajas {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en horizontal */
+    }
+}
+
+/* Mejoras de accesibilidad táctil - dispositivos sin ratón */
+@media (hover: none) and (pointer: coarse) {
+    .btn-comprar,
+    .btn {
+        min-height: 44px; /* Botones grandes para tocar */
+        min-width: 44px; /* Área táctil mínima recomendada */
+    }
+    
+    .jugo-card:hover {
+        transform: none; /* Desactiva efecto hover */
+    }
+    
+    .jugo-card:active {
+        transform: scale(0.98); /* Efecto al presionar */
+    }
+}
+
+/* Apartado individual del jugo */
+.apartado-jugo {
+    min-height: 100vh; /* Ocupa toda la pantalla */
+    padding: 40px 20px; /* Espacio alrededor */
+    background: linear-gradient(135deg, #FFF5E1 0%, #FFE4B5 100%); /* Gradiente naranja suave */
+    display: flex; /* Centra contenido */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    animation: fadeIn 0.4s ease; /* Animación de entrada */
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Transparente */
+    }
+    to {
+        opacity: 1; /* Visible */
+    }
+}
+
+/* Contenido del apartado */
+.apartado-contenido {
+    background: white; /* Fondo blanco */
+    border-radius: 15px; /* Esquinas redondeadas */
+    padding: 40px; /* Espacio interno */
+    max-width: 600px; /* Ancho máximo */
+    width: 100%; /* Ancho completo en móvil */
+    box-shadow: 0 10px 40px rgba(255, 107, 53, 0.3); /* Sombra naranja */
+    text-align: center; /* Centra texto */
+    border: 3px solid #FF8C42; /* Borde naranja */
+}
+
+/* Botón volver */
+.btn-volver {
+    background: #FFE4B5; /* Fondo naranja claro */
+    color: #FF6B35; /* Texto naranja oscuro */
+    padding: 10px 15px; /* Espacio interno */
+    border: 2px solid #FF8C42; /* Borde naranja */
+    border-radius: 6px; /* Esquinas redondeadas */
+    cursor: pointer; /* Cursor de mano */
+    font-weight: bold; /* Texto en negrita */
+    transition: all 0.3s ease; /* Animación suave */
+    margin-bottom: 20px; /* Espacio abajo */
+}
+
+/* Efecto al pasar ratón en volver */
+.btn-volver:hover {
+    background: #FF8C42; /* Fondo naranja */
+    color: white; /* Texto blanco */
+    transform: translateX(-5px); /* Se mueve a la izquierda */
+}
+
+/* Título del apartado */
+.apartado-contenido h2 {
+    font-size: 2.2em; /* Tamaño grande */
+    color: #FF6B35; /* Color naranja oscuro */
+    margin-bottom: 20px; /* Espacio abajo */
+}
+
+/* Imagen del apartado */
+.apartado-imagen {
+    margin: 30px 0; /* Espacio arriba y abajo */
+}
+
+/* Imagen dentro del apartado */
+.apartado-imagen img {
+    width: 100%; /* Ancho completo */
+    max-width: 400px; /* Ancho máximo */
+    height: 300px; /* Alto fijo */
+    object-fit: cover; /* Cubre sin distorsionar */
+    border-radius: 12px; /* Esquinas redondeadas */
+    border: 3px solid #FF8C42; /* Borde naranja */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3); /* Sombra naranja */
+}
+
+/* Descripción del apartado */
+.apartado-desc {
+    font-size: 1.1em; /* Tamaño grande */
+    color: #666; /* Gris oscuro */
+    margin: 20px 0; /* Espacio arriba y abajo */
+    line-height: 1.6; /* Espacio entre líneas */
+}
+
+/* Botón comprar en el apartado */
+.btn-comprar-apartado {
+    background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%); /* Gradiente naranja */
+    color: white; /* Texto blanco */
+    padding: 15px 30px; /* Espacio interno */
+    border: none; /* Sin borde */
+    border-radius: 8px; /* Esquinas redondeadas */
+    font-size: 1.1em; /* Tamaño grande */
+    cursor: pointer; /* Cursor de mano */
+    font-weight: bold; /* Texto en negrita */
+    transition: all 0.3s ease; /* Animación suave */
+    margin-top: 20px; /* Espacio arriba */
+}
+
+/* Efecto al pasar ratón en comprar */
+.btn-comprar-apartado:hover {
+    background: linear-gradient(135deg, #FF6B35 0%, #E55100 100%); /* Gradiente más oscuro */
+    transform: scale(1.08); /* Se agranda */
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4); /* Sombra aumentada */
+}
+
+/* Responsivo en móvil para apartado */
+@media (max-width: 480px) {
+    .apartado-jugo {
+        padding: 20px 10px; /* Padding reducido */
+        min-height: auto; /* Alto automático */
+    }
+    
+    .apartado-contenido {
+        padding: 20px; /* Padding reducido */
+    }
+    
+    .apartado-imagen img {
+        height: 250px; /* Alto reducido */
+    }
+    
+    .apartado-contenido h2 {
+        font-size: 1.6em; /* Tamaño reducido */
+    }
+}
+
+/* Botón de inicio */
+.btn-inicio {
+    background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%); /* Gradiente naranja */
+    color: white; /* Texto blanco */
+    padding: 10px 15px; /* Espacio interno */
+    border: none; /* Sin borde */
+    border-radius: 6px; /* Esquinas redondeadas */
+    cursor: pointer; /* Cursor de mano */
+    font-size: 1em; /* Tamaño de fuente */
+    font-weight: bold; /* Texto en negrita */
+    transition: all 0.3s ease; /* Animación suave */
+    position: absolute; /* Posicionamiento absoluto */
+    top: 15px; /* Distancia desde arriba */
+    left: 15px; /* Distancia desde la izquierda */
+    z-index: 100; /* Encima de otros elementos */
+}
+
+/* Efecto al pasar ratón en el botón inicio */
+.btn-inicio:hover {
+    background: linear-gradient(135deg, #FF6B35 0%, #E55100 100%); /* Gradiente más oscuro */
+    transform: scale(1.1); /* Se agranda */
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3); /* Sombra naranja */
+}
+
+/* Responsivo en móvil para botón inicio */
+@media (max-width: 480px) {
+    .btn-inicio {
+        padding: 8px 12px; /* Padding reducido */
+        font-size: 0.9em; /* Tamaño reducido */
+    }
+}

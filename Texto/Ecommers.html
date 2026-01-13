@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo Simple</title>
+
+    // ...existing code...
+{
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2{
+            margin-bottom: 15px;
+        }
+
+        /* Contenedor general */
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjeta */
+        .card{
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card img{
+            width: 100%;
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        .price{
+            font-size: 18px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+
+        .title{
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+}
+// ...existing code...
+</head>
+
+<body>
+
+<h2>Catálogo de Productos</h2>
+
+<div class="grid">
+
+    <div class="card">
+        <img src="/IMG/83EF0C4C-AECE-47F1-A804-E568A064A679.jpeg" alt="Producto">
+        <div class="price">30 $</div>
+        <div class="title">Mermelada original</div>
+    </div>
+
+    <div class="card">
+        <img src="/IMG/83EF0C4C-AECE-47F1-A804-E568A064A679.jpeg" alt="Producto">
+        <div class="price">40 $</div>
+        <div class="title">Mermelada sin azucar</div>
+    </div>
+
+    <div class="card">
+        <img src="/IMG/83EF0C4C-AECE-47F1-A804-E568A064A679.jpeg" alt="Producto">
+        <div class="title">Mermelada sin calorias</div>
+    </div>
+
+    <div class="card">
+        <img src="/IMG/83EF0C4C-AECE-47F1-A804-E568A064A679.jpeg" alt="Producto">
+        <div class="price">12 $</div>
+        <div class="title">mermelada tradicional</div>
+    </div>
+
+</div>
+
+</body>
+</html>
